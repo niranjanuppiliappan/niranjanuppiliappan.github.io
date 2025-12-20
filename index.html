@@ -3,188 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niranjan Uppiliappan | Aerospace Engineering</title>
+    <title>Niranjan Uppiliappan | Systems & Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #003366; /* UT Austin-ish Blue */
-            --accent-color: #BF5700; /* UT Orange */
-            --text-color: #333;
-            --bg-color: #f4f4f9;
+            --bg-color: #0b0d17; /* Deep Space */
+            --card-bg: #15192b;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #bf5700; /* UT Orange */
+            --accent-glow: rgba(191, 87, 0, 0.4);
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent) }
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            overflow: hidden;
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret 0.75s step-end infinite;
+            max-width: fit-content;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            animation: fadeIn 2s infinite alternate;
+        }
+
+        /* --- CONTAINER --- */
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            background: #fff;
             padding: 40px 20px;
-            text-align: center;
-            border-bottom: 4px solid var(--accent-color);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        h1 {
-            margin: 0;
-            font-size: 2.5em;
-            color: var(--primary-color);
-        }
-        h2 {
-            font-weight: 300;
-            color: #555;
-            margin-top: 10px;
-        }
+
         .section {
-            background: #fff;
-            margin: 20px 0;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 80px;
         }
+
         .section-title {
-            color: var(--primary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            color: var(--text-primary);
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .meta {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
             text-transform: uppercase;
-            font-size: 1.2em;
             letter-spacing: 1px;
         }
-        .project-item {
-            margin-bottom: 30px;
+
+        ul {
+            list-style-position: inside;
+            color: var(--text-secondary);
         }
-        .project-title {
-            font-weight: bold;
-            font-size: 1.1em;
-            color: var(--primary-color);
+
+        li {
+            margin-bottom: 8px;
         }
-        .project-meta {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 10px;
-            font-style: italic;
-        }
+
+        /* --- SKILLS GRID --- */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
         }
-        .skill-category h3 {
-            font-size: 1em;
-            margin-bottom: 5px;
-            color: var(--accent-color);
+
+        .skill-box {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
         }
+
+        .skill-box:hover {
+            background: rgba(191, 87, 0, 0.1);
+        }
+
+        .skill-box i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        /* --- BUTTONS --- */
         .btn {
             display: inline-block;
-            background: var(--primary-color);
-            color: #fff;
-            padding: 10px 20px;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
             text-decoration: none;
-            border-radius: 5px;
-            margin-top: 10px;
             font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
         }
+
         .btn:hover {
-            background: #002244;
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 15px var(--accent-glow);
         }
+
+        /* --- FOOTER --- */
         footer {
             text-align: center;
-            margin-top: 50px;
-            padding: 20px;
-            font-size: 0.9em;
-            color: #777;
-        }
-        ul {
-            padding-left: 20px;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>Niranjan Uppiliappan</h1>
-    <h2>Aerospace Engineering Undergraduate @ UT Austin</h2>
-    <p>Hardware Integration | Systems Analysis | Operations Strategy</p>
-    <a href="https://www.linkedin.com/in/niranjan-uppiliappan" class="btn">View LinkedIn</a>
-</header>
-
-<div class="container">
-
-    <div class="section">
-        <h3 class="section-title">About Me</h3>
-        <p>
-            I am a freshman Aerospace Engineering student at the University of Texas at Austin, focused on the intersection of <strong>vehicle systems</strong> and <strong>operational performance</strong>. 
-        </p>
-        <p>
-            My engineering philosophy moves beyond just designing parts; I am interested in how those parts come together, fit within mass/power budgets, and survive physical testing. With a background in competitive algorithmic problem-solving and traineeship exposure at ISRO, I bring a logic-driven approach to hardware integration.
-        </p>
-    </div>
-
-    <div class="section">
-        <h3 class="section-title">Technical Projects & Experience</h3>
-
-        <div class="project-item">
-            <div class="project-title">Nano-Satellite Concept: Integration & Packaging</div>
-            <div class="project-meta">Independent Project | 2024 - 2025</div>
-            <ul>
-                <li><strong>Role:</strong> Managed mechanical integration for a 6x6-inch satellite form factor.</li>
-                <li><strong>Challenge:</strong> Resolving spatial conflicts between power systems and payload within a rigid volume.</li>
-                <li><strong>Outcome:</strong> Developed a structural layout that optimized internal cable routing and balanced mass distribution, validated through MATLAB budget calculations.</li>
-            </ul>
-        </div>
-
-        <div class="project-item">
-            <div class="project-title">Rocket Flight Simulation & Testing Exposure</div>
-            <div class="project-meta">ISRO Traineeship | 2023 - 2024</div>
-            <ul>
-                <li><strong>Role:</strong> Engineering Trainee (Simulation & Data Analysis).</li>
-                <li><strong>Work:</strong> Programmed physics-based flight simulations to track trajectory changes under varying drag/thrust conditions.</li>
-                <li><strong>Observation:</strong> Shadowed wind tunnel operations to understand experimental setup, sensor calibration, and the effects of Reynolds number on data fidelity.</li>
-            </ul>
-        </div>
-
-        <div class="project-item">
-            <div class="project-title">Speedcubing Fellowship Organization</div>
-            <div class="project-meta">Founder & President | 2023 - 2025</div>
-            <ul>
-                <li><strong>Leadership:</strong> Founded a student organization focused on algorithmic strategy and speed optimization.</li>
-                <li><strong>Operations:</strong> Managed team logistics for regional competitions and served as a WCA Judge, ensuring strict regulatory compliance under time pressure.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="section">
-        <h3 class="section-title">Technical Toolkit</h3>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Engineering & Analysis</h3>
-                <p>Systems Integration, Mass/Power Budgeting, Flight Mechanics, Environmental Testing (Concepts)</p>
+    <header>
+        <div class="hidden">
+            <h1>Niranjan Uppiliappan</h1>
+            <div class="typewriter">
+                <h2>AEROSPACE SYSTEMS | INTEGRATION | OPERATIONS</h2>
             </div>
-            <div class="skill-category">
-                <h3>Software & Tools</h3>
-                <p>MATLAB, Python, SolidWorks (Basic), Inventor</p>
-            </div>
+            <a href="https://www.linkedin.com/in/niranjan-uppiliappan" class="btn">Connect on LinkedIn</a>
         </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="section hidden">
+            <h2 class="section-title">Mission Profile</h2>
+            <div class="card">
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                    I am an Aerospace Engineering freshman at <strong>UT Austin</strong> bridging the gap between design and reality. 
+                    <br><br>
+                    While many focus solely on digital models, my passion lies in <strong>Assembly, Integration, and Test (AIT)</strong>—figuring out how complex systems fit together, survive launch loads, and operate within strict mass/power budgets. With a background in competitive speedcubing, I bring algorithmic precision and manual dexterity to hardware challenges.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Operational Experience</h2>
+
+            <div class="card hidden">
+                <h3>Nano-Satellite Concept Integration</h3>
+                <div class="meta">Independent Project | 2024 - 2025</div>
+                <ul>
+                    <li><strong>Integration Lead:</strong> Managed mechanical packaging for a 6x6-inch satellite form factor.</li>
+                    <li><strong>Trade Studies:</strong> Conducted mass vs. power budget analysis using MATLAB to resolve spatial conflicts.</li>
+                    <li><strong>Outcome:</strong> Validated a structural layout that optimized cable routing and component accessibility.</li>
+                </ul>
+            </div>
+
+            <div class="card hidden">
+                <h3>Rocket Flight Simulation & Testing</h3>
+                <div class="meta">ISRO Traineeship | 2023 - 2024</div>
+                <ul>
+                    <li><strong>Simulation:</strong> Executed physics-based trajectory analysis to track thrust/drag performance.</li>
+                    <li><strong>Testing Exposure:</strong> Observed wind tunnel operations, studying sensor calibration and Reynolds number effects on data fidelity.</li>
+                    <li><strong>Analysis:</strong> Prepared geometry for downstream CFD workflows.</li>
+                </ul>
+            </div>
+
+            <div class="card hidden">
+                <h3>Speedcubing Fellowship</h3>
+                <div class="meta">Founder & President | 2023 - 2025</div>
+                <ul>
+                    <li><strong>Leadership:</strong> Founded a competitive organization focused on algorithmic optimization.</li>
+                    <li><strong>QA & Compliance:</strong> Served as a WCA Judge, enforcing strict regulatory standards in high-pressure timed environments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Technical Capabilities</h2>
+            <div class="skills-grid">
+                <div class="skill-box hidden">
+                    <i class="fas fa-satellite"></i>
+                    <h3>Systems Engineering</h3>
+                    <p style="color:#888; font-size:0.9rem;">Integration, Packaging, Tradeoffs</p>
+                </div>
+                <div class="skill-box hidden">
+                    <i class="fas fa-code"></i>
+                    <h3>Computational</h3>
+                    <p style="color:#888; font-size:0.9rem;">MATLAB, Python, Simulation</p>
+                </div>
+                <div class="skill-box hidden">
+                    <i class="fas fa-tools"></i>
+                    <h3>Hardware Ops</h3>
+                    <p style="color:#888; font-size:0.9rem;">Assembly, QA Standards, Testing</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section hidden" style="text-align: center;">
+            <h2 class="section-title">Status</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                Currently seeking Summer 2026 internships in <br>
+                <span style="color: white; font-weight: bold;">Hardware Integration, Manufacturing, or Test Engineering.</span>
+            </p>
+            <a href="mailto:nu2447@my.utexas.edu" class="btn">Initiate Contact</a>
+        </section>
+
     </div>
 
-    <div class="section" style="text-align: center;">
-        <h3 class="section-title">Connect</h3>
-        <p>I am currently seeking Summer 2026 internships in Hardware Integration, Manufacturing, or Test Engineering.</p>
-        <p>Email: <a href="mailto:nu2447@my.utexas.edu">nu2447@my.utexas.edu</a></p>
-    </div>
+    <footer>
+        &copy; 2025 Niranjan Uppiliappan. <br>Built for Performance.
+    </footer>
 
-</div>
+    <script>
+        // SCROLL OBSERVER FOR ANIMATIONS
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
 
-<footer>
-    <p>&copy; 2025 Niranjan Uppiliappan. Built for Performance.</p>
-</footer>
-
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
 </body>
 </html>
