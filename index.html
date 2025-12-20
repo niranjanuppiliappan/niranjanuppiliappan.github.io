@@ -3,89 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niranjan Uppiliappan - Engineering Portfolio</title>
+    <title>Niranjan Uppiliappan | Aerospace Engineering</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 800px; padding: 2em; background-color: #f9f9f9; color: #333; }
-        h1, h2, h3 { color: #111; }
-        h1 { border-bottom: 2px solid #ddd; padding-bottom: 10px; }
-        h2 { border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 40px;}
-        a { color: #007bff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .project { margin-bottom: 2em; border-left: 3px solid #007bff; padding-left: 1.5em;}
-        .skills-list { list-style-type: none; padding-left: 0; }
-        .skills-list li { display: inline-block; background-color: #e9ecef; color: #495057; padding: 5px 10px; margin: 5px 5px 5px 0; border-radius: 5px; font-size: 0.9em; }
-        header { text-align: center; margin-bottom: 2em; }
-        header p { font-size: 1.1em; }
-        header a { margin: 0 10px; }
-        ul.leadership-list { list-style-type: disc; padding-left: 20px; }
+        :root {
+            --primary-color: #003366; /* UT Austin-ish Blue */
+            --accent-color: #BF5700; /* UT Orange */
+            --text-color: #333;
+            --bg-color: #f4f4f9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: var(--primary-color);
+        }
+        h2 {
+            font-weight: 300;
+            color: #555;
+            margin-top: 10px;
+        }
+        .section {
+            background: #fff;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+        }
+        .project-item {
+            margin-bottom: 30px;
+        }
+        .project-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary-color);
+        }
+        .project-meta {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .skill-category h3 {
+            font-size: 1em;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #002244;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        ul {
+            padding-left: 20px;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Niranjan Uppiliappan</h1>
-        <p>Aerospace Engineering Student | The University of Texas at Austin</p>
+<header>
+    <h1>Niranjan Uppiliappan</h1>
+    <h2>Aerospace Engineering Undergraduate @ UT Austin</h2>
+    <p>Hardware Integration | Systems Analysis | Operations Strategy</p>
+    <a href="https://www.linkedin.com/in/niranjan-uppiliappan" class="btn">View LinkedIn</a>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h3 class="section-title">About Me</h3>
         <p>
-            <a href="mailto:niranjan.uppiliappan@gmail.com">Email</a> &bull;
-            <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
-            <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+            I am a freshman Aerospace Engineering student at the University of Texas at Austin, focused on the intersection of <strong>vehicle systems</strong> and <strong>operational performance</strong>. 
         </p>
-    </header>
-
-    <section id="about">
-        <h2>About Me</h2>
         <p>
-            I am a highly motivated and creative Aerospace Engineering student at The University of Texas at Austin with an expected graduation date of December 2028. My experience is centered on hands-on aerospace design, satellite development, and advanced CAD modeling. I have a proven track record as a leader, having founded a school organization, coordinated large-scale volunteer efforts, and excelled in competitive, analytical environments. I am currently seeking to apply my blend of technical skill and innovative problem-solving to a challenging engineering program where I can contribute to cutting-edge projects.
+            My engineering philosophy moves beyond just designing parts; I am interested in how those parts come together, fit within mass/power budgets, and survive physical testing. With a background in competitive algorithmic problem-solving and traineeship exposure at ISRO, I bring a logic-driven approach to hardware integration.
         </p>
-    </section>
+    </div>
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="project">
-            <h3>Independent Nano-Satellite for Environmental Data Collection</h3>
-            <p>
-                As an <strong>Independent Researcher</strong>, I designed and developed a nano-satellite with the objective of collecting environmental data to analyze its potential impact on global warming solutions. A significant technical challenge in this project was optimizing the satellite's limited power resources to ensure long-term operational viability. I independently identified inefficiencies in the initial power distribution system and undertook a complete re-engineering process. This involved a multi-faceted solution: <strong>reconfiguring microcontroller sleep modes</strong> and fundamentally <strong>redesigning the circuit layouts</strong> to minimize energy consumption. The result was a significant extension of the satellite's operational time. I managed all aspects of this self-initiated project, which is planned for launch post-application.
-            </p>
-            <p><b>Skills Demonstrated:</b> Satellite Systems Engineering, Circuit Design, Power Optimization, Independent Research, Project Management.</p>
-        </div>
-        <div class="project">
-            <h3>Aerospace Vehicle Design & Simulation (CHITTI-ISRO Program)</h3>
-            <p>
-                As an <strong>Aerospace Engineering Trainee</strong> in the CHITTI-ISRO Space & Rocketry Program, I worked in direct collaboration with the Indian Space Research Organisation (ISRO). My primary responsibility was the design and simulation of flight vehicles. I successfully developed <strong>over 10 distinct airplane and rocket models</strong>, applying core aerospace principles to simulate future launch missions. This role provided me with practical, intensive experience in the complex interplay of <strong>flight dynamics and vehicle design</strong>, preparing me for advanced aerospace challenges.
-            </p>
-            <p><b>Skills Demonstrated:</b> Aerospace Design, Vehicle Simulation, Flight Dynamics, Technical Collaboration.</p>
-        </div>
-        <div class="project">
-            <h3>Advanced CAD Modeling & Mentorship</h3>
-            <p>
-                Throughout my high school engineering program, I gained extensive experience with <strong>Autodesk Inventor</strong>, developing a strong ability to translate both technical specifications and creative concepts into detailed 3D models. My portfolio of projects is diverse, including precise, functional designs like <strong>golf course layouts</strong> as well as creative, organic forms such as <strong>detailed 3D replicas of fictional environments</strong>. As an <strong>Engineering Club Executive</strong>, I also took on a teaching role, where I guided my peers in developing multiple <strong>CAD models for animatronics</strong> that were utilized at school-wide events.
-            </p>
-            <p><b>Skills Demonstrated:</b> CAD Modeling (Autodesk Inventor), 3D Design, Technical Instruction, Mentorship.</p>
-        </div>
-    </section>
+    <div class="section">
+        <h3 class="section-title">Technical Projects & Experience</h3>
 
-    <section id="leadership">
-        <h2>Leadership & Community Experience</h2>
-        <ul class="leadership-list">
-            <li><strong>Founder & President, Speedcubing Fellowship:</strong> I identified a need and founded a new school organization to build a community around speedcubing, authoring instructional guides and growing the sport's presence.</li>
-            <li><strong>Professional Competitor & Judge, World Cubing Association (WCA):</strong> I have competed and judged in official, state-wide WCA events, achieving multiple top-20 placements and a national ranking in the top 600.</li>
-            <li><strong>Head-Volunteer & Coordinator:</strong> I contributed over 325 hours of service in a single year, taking a leadership role to systemize payment processes, coach new volunteers, and spearhead fundraising efforts that raised over $5,000.</li>
-        </ul>
-    </section>
+        <div class="project-item">
+            <div class="project-title">Nano-Satellite Concept: Integration & Packaging</div>
+            <div class="project-meta">Independent Project | 2024 - 2025</div>
+            <ul>
+                <li><strong>Role:</strong> Managed mechanical integration for a 6x6-inch satellite form factor.</li>
+                <li><strong>Challenge:</strong> Resolving spatial conflicts between power systems and payload within a rigid volume.</li>
+                <li><strong>Outcome:</strong> Developed a structural layout that optimized internal cable routing and balanced mass distribution, validated through MATLAB budget calculations.</li>
+            </ul>
+        </div>
 
-    <section id="skills">
-        <h2>Key Skills</h2>
-        <ul class="skills-list">
-            <li>Aerospace Design & Simulation</li>
-            <li>CAD Modeling (Autodesk Inventor)</li>
-            <li>Satellite Design & Systems Engineering</li>
-            <li>Circuit Design & Power Optimization</li>
-            <li>Problem-Solving & Analytical Thinking</li>
-            <li>Team Building</li>
-            <li>Project Management & Coordination</li>
-            <li>Community Organizing & Fundraising</li>
-        </ul>
-    </section>
+        <div class="project-item">
+            <div class="project-title">Rocket Flight Simulation & Testing Exposure</div>
+            <div class="project-meta">ISRO Traineeship | 2023 - 2024</div>
+            <ul>
+                <li><strong>Role:</strong> Engineering Trainee (Simulation & Data Analysis).</li>
+                <li><strong>Work:</strong> Programmed physics-based flight simulations to track trajectory changes under varying drag/thrust conditions.</li>
+                <li><strong>Observation:</strong> Shadowed wind tunnel operations to understand experimental setup, sensor calibration, and the effects of Reynolds number on data fidelity.</li>
+            </ul>
+        </div>
+
+        <div class="project-item">
+            <div class="project-title">Speedcubing Fellowship Organization</div>
+            <div class="project-meta">Founder & President | 2023 - 2025</div>
+            <ul>
+                <li><strong>Leadership:</strong> Founded a student organization focused on algorithmic strategy and speed optimization.</li>
+                <li><strong>Operations:</strong> Managed team logistics for regional competitions and served as a WCA Judge, ensuring strict regulatory compliance under time pressure.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3 class="section-title">Technical Toolkit</h3>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Engineering & Analysis</h3>
+                <p>Systems Integration, Mass/Power Budgeting, Flight Mechanics, Environmental Testing (Concepts)</p>
+            </div>
+            <div class="skill-category">
+                <h3>Software & Tools</h3>
+                <p>MATLAB, Python, SolidWorks (Basic), Inventor</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="text-align: center;">
+        <h3 class="section-title">Connect</h3>
+        <p>I am currently seeking Summer 2026 internships in Hardware Integration, Manufacturing, or Test Engineering.</p>
+        <p>Email: <a href="mailto:nu2447@my.utexas.edu">nu2447@my.utexas.edu</a></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Niranjan Uppiliappan. Built for Performance.</p>
+</footer>
 
 </body>
 </html>
